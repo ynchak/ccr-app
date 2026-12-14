@@ -16,13 +16,10 @@ export function SettingsForm({ id, config }: { id: string; config: SettingsFormC
   const hydrated = useSettings((s) => s.hydrated);
   if (!hydrated) {
     return (
-      <div className="surface space-y-4 rounded-2xl p-5">
-        <div className="flex items-center gap-3">
-          <Skeleton className="size-8 rounded-lg" />
-          <Skeleton className="h-5 w-1/3" />
-        </div>
-        <Skeleton className="h-9 rounded-xl" />
-        <Skeleton className="h-9 rounded-xl" />
+      <div className="space-y-3 rounded-[8px] bg-card p-4 shadow-fluent-4">
+        <Skeleton className="h-5 w-1/3" />
+        <Skeleton className="h-8" />
+        <Skeleton className="h-8" />
       </div>
     );
   }
@@ -57,16 +54,16 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
       footer={
         <>
           {config.resettable ? (
-            <Button type="button" variant="ghost" size="lg" onClick={handleReset}>
+            <Button type="button" variant="ghost" className="px-3" onClick={handleReset}>
+              <UndoIcon data-icon="inline-start" />
               Очистити значення
-              <UndoIcon data-icon="inline-end" />
             </Button>
           ) : (
             <span />
           )}
-          <Button type="submit" size="lg" className="px-4">
+          <Button type="submit" className="px-3">
+            <SaveIcon data-icon="inline-start" />
             Зберегти
-            <SaveIcon data-icon="inline-end" />
           </Button>
         </>
       }
@@ -78,14 +75,14 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
             const items = Object.fromEntries(field.options.map((o) => [o.value, o.label]));
             return (
               <div key={field.name} className="grid gap-1.5 sm:col-span-2">
-                <Label htmlFor={fieldId}>{field.label}</Label>
+                <Label htmlFor={fieldId} className="font-normal">{field.label}</Label>
                 <Select
                   items={items}
                   value={values[field.name]}
                   onValueChange={(v) => v && set(field.name, String(v))}
                   disabled={field.disabled}
                 >
-                  <SelectTrigger id={fieldId} className="well h-9! w-full rounded-xl border-transparent">
+                  <SelectTrigger id={fieldId} className="fluent-field h-8! w-full dark:bg-card">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -102,9 +99,9 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
           if (field.visible && !field.visible(values)) return null;
           return (
             <div key={field.name} className="grid gap-1.5">
-              <Label htmlFor={fieldId}>{field.label}</Label>
+              <Label htmlFor={fieldId} className="font-normal">{field.label}</Label>
               <Input
-                className="well h-9 rounded-xl border-transparent focus-visible:border-primary/50 focus-visible:ring-primary/20"
+                className="fluent-field h-8 dark:bg-card"
                 id={fieldId}
                 value={values[field.name]}
                 placeholder={field.placeholder(values)}

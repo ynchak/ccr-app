@@ -51,50 +51,44 @@ export function ActionForm({ id, config }: { id: string; config: ActionFormConfi
       onSubmit={handleSubmit}
       footer={
         <>
-          {config.options ? (
-            <RadioGroup
-              value={option}
-              onValueChange={(v) => setOption(String(v))}
-              className="well flex w-auto flex-wrap gap-0.5 rounded-xl p-1"
-            >
-              {config.options.values.map(({ value, label }) => (
-                <Label
-                  key={value}
-                  className="cursor-pointer rounded-lg px-3 py-1.5 font-normal text-muted-foreground transition-all hover:text-foreground has-data-checked:bg-card has-data-checked:font-medium has-data-checked:text-foreground has-data-checked:shadow-[inset_0_1px_0_0_var(--highlight),0_0_0_1px_var(--border),0_2px_8px_-2px_hsl(var(--shadow-color)/0.4)]"
-                >
-                  <RadioGroupItem value={value} id={`${id}-${value}`} className="sr-only" />
-                  {label}
-                </Label>
-              ))}
-            </RadioGroup>
-          ) : (
-            <span className="text-xs text-muted-foreground tabular-nums">
-              {lineCount > 0 && `Рядків: ${lineCount}`}
-            </span>
-          )}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {config.options && (
+              <RadioGroup
+                value={option}
+                onValueChange={(v) => setOption(String(v))}
+                className="flex w-auto flex-wrap gap-x-4 gap-y-2"
+              >
+                {config.options.values.map(({ value, label }) => (
+                  <Label key={value} className="cursor-pointer gap-2 font-normal">
+                    <RadioGroupItem value={value} id={`${id}-${value}`} />
+                    {label}
+                  </Label>
+                ))}
+              </RadioGroup>
+            )}
+            {lineCount > 0 && (
+              <span className="text-xs text-muted-foreground tabular-nums">Рядків: {lineCount}</span>
+            )}
+          </div>
           <Button
             type="submit"
-            size="lg"
-            className="ml-auto px-4"
+            className="ml-auto px-3"
             variant={config.tone === 'primary' ? 'default' : 'secondary'}
             disabled={lineCount === 0}
           >
+            <Icon data-icon="inline-start" />
             {config.buttonTitle}
-            <Icon data-icon="inline-end" />
           </Button>
         </>
       }
     >
       <Textarea
         aria-label={config.title}
-        className="well h-32 resize-none rounded-xl border-transparent font-mono text-xs leading-relaxed focus-visible:border-primary/50 focus-visible:ring-primary/20"
+        className="fluent-field h-28 resize-none font-mono text-[13px] leading-5 placeholder:font-sans placeholder:text-sm dark:bg-card"
         placeholder={config.placeholder}
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
-      {config.options && lineCount > 0 && (
-        <p className="mt-2 text-xs text-muted-foreground tabular-nums">Рядків: {lineCount}</p>
-      )}
     </FormCard>
   );
 }

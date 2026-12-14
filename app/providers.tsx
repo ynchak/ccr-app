@@ -13,7 +13,7 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       {children}
-      <Toaster richColors position="bottom-right" />
+      <Toaster position="bottom-right" />
     </ThemeProvider>
   );
 }

@@ -7,17 +7,18 @@ import { cn } from '@/lib/utils';
 import { externalLinks, pages } from '@/lib/forms/registry';
 import { ThemeToggle } from '@/components/theme-toggle';
 
+/** Fluent 2 header: neutral bar, TabList-look navigation with a brand indicator. */
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 px-4 pt-4">
-      <div className="surface container mx-auto flex h-14 items-center gap-4 rounded-2xl px-3">
-        <Link href="/" className="flex items-center gap-2.5 pl-1">
-          <span className="glow-gradient grid size-8 place-items-center rounded-lg text-[11px] font-black tracking-tight text-white shadow-[inset_0_1px_0_0_oklch(1_0_0/30%),0_4px_14px_-2px_var(--glow)]">
+    <header className="sticky top-0 z-40 bg-card shadow-fluent-4">
+      <div className="container mx-auto flex h-12 items-center gap-6 px-4">
+        <Link href="/" className="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-ring">
+          <span className="grid size-7 place-items-center rounded-lg bg-primary text-[10px] font-bold text-primary-foreground">
             CCR
           </span>
         </Link>
-        <nav className="well flex gap-0.5 rounded-xl p-1">
+        <nav className="flex h-full">
           {Object.values(pages).map((page) => {
             const active = pathname === page.href;
             return (
@@ -26,28 +27,33 @@ export function SiteHeader() {
                 href={page.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition-all hover:text-foreground',
-                  active &&
-                    'bg-card text-foreground shadow-[inset_0_1px_0_0_var(--highlight),0_0_0_1px_var(--border),0_2px_8px_-2px_hsl(var(--shadow-color)/0.4)]'
+                  'group relative flex items-center px-3 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                  active && 'font-semibold text-foreground'
                 )}
               >
                 {page.title}
+                <span
+                  className={cn(
+                    'absolute inset-x-3 bottom-0 h-[3px] rounded-full transition-colors',
+                    active ? 'bg-brand' : 'bg-transparent group-hover:bg-stroke'
+                  )}
+                />
               </Link>
             );
           })}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav className="hidden items-center lg:flex">
             {externalLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {link.title}
-                <ArrowUpRightIcon className="size-3.5 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                <ArrowUpRightIcon className="size-3.5" />
               </a>
             ))}
           </nav>

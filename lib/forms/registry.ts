@@ -208,14 +208,13 @@ export const forms = {
 
 export type FormId = keyof typeof forms;
 
-type PageLayout = { href: string; title: string; description: string; columns: [FormId[], FormId[]] };
+type PageLayout = { href: string; title: string; columns: [FormId[], FormId[]] };
 
 /** Navigation order = order here. */
 export const pages = {
   main: {
     href: '/',
     title: 'Основне',
-    description: 'Джерела, атрибути та конструктор умов',
     columns: [
       ['openSourcesWithIds', 'groupIdsBySource', 'openInConstructor'],
       ['openSourceAttributes', 'sourceSettings', 'openSourcesWithCategory'],
@@ -224,7 +223,6 @@ export const pages = {
   checking: {
     href: '/checking',
     title: 'Перевірка',
-    description: 'Перевірка товарів у категорії',
     columns: [
       ['findMoved', 'openGoodsEditor'],
       ['findInCategory', 'categorySettings'],
@@ -233,7 +231,6 @@ export const pages = {
   etc: {
     href: '/etc',
     title: 'Додаткові',
-    description: 'Посилання, ID товарів і робота зі стовпчиками',
     columns: [
       ['goodsIdsFromLinks', 'splitColumn'],
       ['goodsLinks', 'openToHide'],
@@ -242,7 +239,6 @@ export const pages = {
   favorite: {
     href: '/favorite',
     title: 'Обране',
-    description: 'Інструменти, якими користуєшся найчастіше',
     columns: [
       ['openSourcesWithIds', 'groupIdsBySource', 'openInConstructor'],
       ['goodsLinks', 'splitColumn'],
