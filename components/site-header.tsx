@@ -16,9 +16,15 @@ export function SiteHeader() {
       <Link
         href="/"
         aria-label="CCR"
-        className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[linear-gradient(135deg,#6a95e6,#7a74d4)] text-[10px] font-bold tracking-tight text-white shadow-e2"
+        className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[linear-gradient(135deg,#6a95e6,#7a74d4)] text-white shadow-e2"
       >
-        CCR
+        <svg viewBox="0 0 64 64" aria-hidden="true" className="size-6">
+          <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="5.5">
+            <path d="M15 20h12M15 32h12M15 44h12" />
+            <path d="M27 20c8 0 6 12 14 12M27 44c8 0 6-12 14-12M27 32h14" />
+          </g>
+          <circle cx="47" cy="32" r="6" fill="currentColor" />
+        </svg>
       </Link>
       <nav aria-label="Розділи" className="inline-flex items-center gap-0.5 rounded-[10px] bg-foreground/[0.06] p-0.5">
         {Object.values(pages).map((page) => {

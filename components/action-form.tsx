@@ -70,6 +70,7 @@ export function ActionForm({ config }: { id: string; config: ActionFormConfig })
           </div>
           <Button
             type="submit"
+            size="sm"
             className="ml-auto"
             variant={config.tone === 'primary' ? 'default' : 'outline'}
             disabled={lineCount === 0}
@@ -82,7 +83,7 @@ export function ActionForm({ config }: { id: string; config: ActionFormConfig })
     >
       <Textarea
         aria-label={config.title}
-        className="h-32 resize-none font-mono text-[0.8125rem] leading-5 [field-sizing:fixed] placeholder:font-sans placeholder:text-sm"
+        className="h-24 resize-none font-mono text-[0.8125rem] leading-5 [field-sizing:fixed] placeholder:font-sans placeholder:text-sm"
         placeholder={config.placeholder}
         value={input}
         onChange={(e) => setInput(e.target.value)}

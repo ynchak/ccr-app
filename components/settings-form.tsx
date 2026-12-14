@@ -55,21 +55,21 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
       footer={
         <>
           {config.resettable ? (
-            <Button type="button" variant="ghost" onClick={handleReset}>
+            <Button type="button" size="sm" variant="ghost" onClick={handleReset}>
               <HugeiconsIcon icon={Undo02Icon} data-icon="inline-start" />
               Очистити значення
             </Button>
           ) : (
             <span />
           )}
-          <Button type="submit">
+          <Button type="submit" size="sm">
             <HugeiconsIcon icon={FloppyDiskIcon} data-icon="inline-start" />
             Зберегти
           </Button>
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-2.5 sm:grid-cols-2">
         {config.fields.map((field) => {
           const fieldId = `${id}-${field.name}`;
           if (field.kind === 'select') {
@@ -78,6 +78,7 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
                 <span className="text-xs font-medium text-muted-foreground">{field.label}</span>
                 <SegmentedControl
                   label={field.label}
+                  size="sm"
                   className="w-fit"
                   value={values[field.name]}
                   onChange={(v) => set(field.name, v)}
@@ -94,6 +95,7 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
               </Label>
               <Input
                 id={fieldId}
+                className="h-8"
                 value={values[field.name]}
                 placeholder={field.placeholder(values)}
                 onChange={(e) => set(field.name, e.target.value)}

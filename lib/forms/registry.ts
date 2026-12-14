@@ -35,9 +35,9 @@ export const forms = {
   },
   groupIdsBySource: {
     kind: 'action',
-    title: 'Групування товарів за джерелами',
+    title: 'Змапити ID товарів до джерел',
     placeholder: 'Скопіюй з Excel два стовпчики: ID і source',
-    buttonTitle: 'Трансформувати',
+    buttonTitle: 'Змапити',
     icon: 'transform',
     tone: 'secondary',
     action: groupIdsBySource,
