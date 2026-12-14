@@ -1,6 +1,6 @@
 'use client';
 import { getFormData } from '@/form-data';
-import { Button, Card, CardBody, Spacer, Textarea } from '@nextui-org/react';
+import { Button, Card, CardBody, Spacer, Textarea } from '@heroui/react';
 import {
   TableRowsSplitIcon,
   LinkIcon,

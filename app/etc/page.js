@@ -1,5 +1,5 @@
 import FormArea from '@/components/forms/form-area';
-import { Spacer } from '@nextui-org/react';
+import { Spacer } from '@heroui/react';
 
 export default function Etc() {
   return (

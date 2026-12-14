@@ -9,7 +9,7 @@ import {
   Select,
   SelectItem,
   Spacer,
-} from '@nextui-org/react';
+} from '@heroui/react';
 import { SaveIcon } from 'lucide-react';
 import { useCheckingStore } from '@/store/zustand';
 

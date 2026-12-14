@@ -1,4 +1,4 @@
-import { RadioGroup, Radio } from '@nextui-org/react';
+import { RadioGroup, Radio } from '@heroui/react';
 
 export function Options({ defaultValue, values, setSelectRadio }) {
   return (

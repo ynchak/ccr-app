@@ -1,6 +1,6 @@
 import FormArea from '@/components/forms/form-area';
 import { FormChecking } from '@/components/forms/form-checking';
-import { Spacer } from '@nextui-org/react';
+import { Spacer } from '@heroui/react';
 
 export default function Checking() {
   return (

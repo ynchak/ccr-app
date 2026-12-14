@@ -11,7 +11,7 @@ import {
   SelectItem,
   Skeleton,
   Spacer,
-} from '@nextui-org/react';
+} from '@heroui/react';
 import { SaveIcon, UndoIcon } from 'lucide-react';
 
 const settingsData = {

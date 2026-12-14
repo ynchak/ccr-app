@@ -1,6 +1,6 @@
 import FormArea from '@/components/forms/form-area';
 import { FormSettings } from '@/components/forms/form-settings';
-import { Spacer } from '@nextui-org/react';
+import { Spacer } from '@heroui/react';
 
 export default function Home() {
   return (

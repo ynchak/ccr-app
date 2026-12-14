@@ -9,8 +9,8 @@ import {
   DropdownItem,
   DropdownMenu,
   DropdownTrigger,
-} from '@nextui-org/react';
-import { Button } from '@nextui-org/react';
+} from '@heroui/react';
+import { Button } from '@heroui/react';
 
 export function ModeToggle() {
   const { setTheme } = useTheme();

@@ -5,7 +5,7 @@ import {
   NavbarContent,
   NavbarItem,
   Link,
-} from '@nextui-org/react';
+} from '@heroui/react';
 
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
