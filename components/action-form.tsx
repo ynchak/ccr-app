@@ -1,29 +1,34 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { ExternalLinkIcon, LinkIcon, ReplaceAllIcon, TableRowsSplitIcon } from 'lucide-react';
-import { toast } from 'sonner';
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import {
+  ArrowDataTransferHorizontalIcon,
+  Link01Icon,
+  LayoutTwoColumnIcon,
+  LinkSquare02Icon,
+} from '@hugeicons/core-free-icons';
 import { FormCard } from '@/components/form-card';
 import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Textarea } from '@/components/ui/textarea';
 import { copyToClipboard, openInNewTabs } from '@/lib/browser';
 import { parseLines } from '@/lib/forms/lines';
 import { ActionError, type ActionFormConfig, type ActionIcon } from '@/lib/forms/types';
+import { notify } from '@/lib/store/toast-store';
 import { getSettings } from '@/store/settings';
 
-const icons: Record<ActionIcon, typeof ExternalLinkIcon> = {
-  open: ExternalLinkIcon,
-  transform: ReplaceAllIcon,
-  link: LinkIcon,
-  split: TableRowsSplitIcon,
+const icons: Record<ActionIcon, IconSvgElement> = {
+  open: LinkSquare02Icon,
+  transform: ArrowDataTransferHorizontalIcon,
+  link: Link01Icon,
+  split: LayoutTwoColumnIcon,
 };
 
-export function ActionForm({ id, config }: { id: string; config: ActionFormConfig }) {
+export function ActionForm({ config }: { id: string; config: ActionFormConfig }) {
   const [input, setInput] = useState('');
-  const [option, setOption] = useState(config.options?.defaultValue);
-  const Icon = icons[config.icon];
+  const [option, setOption] = useState(config.options?.defaultValue ?? '');
+  const icon = icons[config.icon];
   const lineCount = parseLines(input).length;
 
   const handleSubmit = async (e: FormEvent) => {
@@ -32,51 +37,44 @@ export function ActionForm({ id, config }: { id: string; config: ActionFormConfi
       const result = config.action(input, { option, settings: getSettings() });
       if (result.type === 'open') {
         openInNewTabs(result.links);
-        toast.success(`Відкрито вкладок: ${result.links.length}`);
+        notify(`Відкрито вкладок: ${result.links.length}`, 'success');
       } else {
         await copyToClipboard(result.text);
-        toast.success(`Скопійовано рядків: ${result.count}`);
+        notify(`Скопійовано рядків: ${result.count}`, 'success');
       }
       setInput('');
     } catch (error) {
-      toast.error(error instanceof ActionError ? error.message : 'Щось пішло не так');
+      notify(error instanceof ActionError ? error.message : 'Щось пішло не так', 'error');
       if (!(error instanceof ActionError)) console.error(error);
     }
   };
 
   return (
     <FormCard
-      icon={Icon}
+      icon={icon}
       title={config.title}
       onSubmit={handleSubmit}
       footer={
         <>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {config.options && (
-              <RadioGroup
+              <SegmentedControl
+                label="Режим"
+                size="sm"
                 value={option}
-                onValueChange={(v) => setOption(String(v))}
-                className="flex w-auto flex-wrap gap-x-4 gap-y-2"
-              >
-                {config.options.values.map(({ value, label }) => (
-                  <Label key={value} className="cursor-pointer gap-2 font-normal">
-                    <RadioGroupItem value={value} id={`${id}-${value}`} />
-                    {label}
-                  </Label>
-                ))}
-              </RadioGroup>
+                onChange={setOption}
+                options={config.options.values}
+              />
             )}
-            {lineCount > 0 && (
-              <span className="text-xs text-muted-foreground tabular-nums">Рядків: {lineCount}</span>
-            )}
+            {lineCount > 0 && <span className="text-xs text-muted-foreground tabular-nums">Рядків: {lineCount}</span>}
           </div>
           <Button
             type="submit"
-            className="ml-auto px-3"
-            variant={config.tone === 'primary' ? 'default' : 'secondary'}
+            className="ml-auto"
+            variant={config.tone === 'primary' ? 'default' : 'outline'}
             disabled={lineCount === 0}
           >
-            <Icon data-icon="inline-start" />
+            <HugeiconsIcon icon={icon} data-icon="inline-start" />
             {config.buttonTitle}
           </Button>
         </>
@@ -84,7 +82,7 @@ export function ActionForm({ id, config }: { id: string; config: ActionFormConfi
     >
       <Textarea
         aria-label={config.title}
-        className="fluent-field h-28 resize-none font-mono text-[13px] leading-5 placeholder:font-sans placeholder:text-sm dark:bg-card"
+        className="h-32 resize-none font-mono text-[0.8125rem] leading-5 [field-sizing:fixed] placeholder:font-sans placeholder:text-sm"
         placeholder={config.placeholder}
         value={input}
         onChange={(e) => setInput(e.target.value)}

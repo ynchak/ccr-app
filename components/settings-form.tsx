@@ -1,25 +1,26 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { SaveIcon, SlidersHorizontalIcon, UndoIcon } from 'lucide-react';
-import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
+import { HugeiconsIcon } from '@hugeicons/react';
+import { FloppyDiskIcon, SlidersHorizontalIcon, Undo02Icon } from '@hugeicons/core-free-icons';
 import { FormCard } from '@/components/form-card';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { SettingsFieldValues, SettingsFormConfig } from '@/lib/forms/types';
+import { notify } from '@/lib/store/toast-store';
 import { getSettings, useSettings } from '@/store/settings';
 
 export function SettingsForm({ id, config }: { id: string; config: SettingsFormConfig }) {
   const hydrated = useSettings((s) => s.hydrated);
   if (!hydrated) {
     return (
-      <div className="space-y-3 rounded-[8px] bg-card p-4 shadow-fluent-4">
-        <Skeleton className="h-5 w-1/3" />
-        <Skeleton className="h-8" />
-        <Skeleton className="h-8" />
+      <div className="space-y-3 rounded-2xl bg-card p-4 shadow-e2 ring-1 ring-hairline">
+        <Skeleton className="h-6 w-1/3" />
+        <Skeleton className="h-9" />
+        <Skeleton className="h-9" />
       </div>
     );
   }
@@ -35,7 +36,7 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     update(config.write(values));
-    toast.success('Збережено');
+    notify('Збережено', 'success');
   };
 
   const handleReset = () => {
@@ -54,15 +55,15 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
       footer={
         <>
           {config.resettable ? (
-            <Button type="button" variant="ghost" className="px-3" onClick={handleReset}>
-              <UndoIcon data-icon="inline-start" />
+            <Button type="button" variant="ghost" onClick={handleReset}>
+              <HugeiconsIcon icon={Undo02Icon} data-icon="inline-start" />
               Очистити значення
             </Button>
           ) : (
             <span />
           )}
-          <Button type="submit" className="px-3">
-            <SaveIcon data-icon="inline-start" />
+          <Button type="submit">
+            <HugeiconsIcon icon={FloppyDiskIcon} data-icon="inline-start" />
             Зберегти
           </Button>
         </>
@@ -72,36 +73,26 @@ function SettingsFormBody({ id, config }: { id: string; config: SettingsFormConf
         {config.fields.map((field) => {
           const fieldId = `${id}-${field.name}`;
           if (field.kind === 'select') {
-            const items = Object.fromEntries(field.options.map((o) => [o.value, o.label]));
             return (
               <div key={field.name} className="grid gap-1.5 sm:col-span-2">
-                <Label htmlFor={fieldId} className="font-normal">{field.label}</Label>
-                <Select
-                  items={items}
+                <span className="text-xs font-medium text-muted-foreground">{field.label}</span>
+                <SegmentedControl
+                  label={field.label}
+                  className="w-fit"
                   value={values[field.name]}
-                  onValueChange={(v) => v && set(field.name, String(v))}
-                  disabled={field.disabled}
-                >
-                  <SelectTrigger id={fieldId} className="fluent-field h-8! w-full dark:bg-card">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {field.options.map((o) => (
-                      <SelectItem key={o.value} value={o.value}>
-                        {o.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  onChange={(v) => set(field.name, v)}
+                  options={field.options}
+                />
               </div>
             );
           }
           if (field.visible && !field.visible(values)) return null;
           return (
             <div key={field.name} className="grid gap-1.5">
-              <Label htmlFor={fieldId} className="font-normal">{field.label}</Label>
+              <Label htmlFor={fieldId} className="text-xs text-muted-foreground">
+                {field.label}
+              </Label>
               <Input
-                className="fluent-field h-8 dark:bg-card"
                 id={fieldId}
                 value={values[field.name]}
                 placeholder={field.placeholder(values)}

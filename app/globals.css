@@ -5,146 +5,288 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-hairline: var(--hairline);
+  --color-well: var(--well);
+  --color-field-edge: var(--field-edge);
+  --inset-shadow-field: var(--field-inset);
+  --shadow-e1: var(--elevation-1);
+  --shadow-e2: var(--elevation-2);
+  --shadow-e3: var(--elevation-3);
+  --shadow-e4: var(--elevation-4);
+  --shadow-e5: var(--elevation-5);
+  /* Движение: «выразительный» easing вместо линейных 100 мс. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Fluent 2 tokens (web light / dark), mapped onto shadcn variables. */
 :root {
-    --background: #f5f5f5;            /* neutralBackground3: canvas */
-    --foreground: #242424;            /* neutralForeground1 */
-    --card: #ffffff;                  /* neutralBackground1 */
-    --card-foreground: #242424;
-    --popover: #ffffff;
-    --popover-foreground: #242424;
-    --primary: #0f6cbd;               /* brandBackground */
-    --primary-hover: #115ea3;
-    --primary-pressed: #0f548c;
-    --primary-foreground: #ffffff;
-    --brand-foreground: #0f6cbd;      /* brandForeground1: icons, indicator */
-    --secondary: #ffffff;
-    --secondary-hover: #f5f5f5;
-    --secondary-pressed: #e0e0e0;
-    --secondary-foreground: #242424;
-    --muted: #f0f0f0;
-    --muted-foreground: #616161;      /* neutralForeground3 */
-    --accent: #f5f5f5;                /* subtle hover */
-    --accent-foreground: #242424;
-    --destructive: #c50f1f;
-    --border: #e0e0e0;                /* neutralStroke2 */
-    --stroke: #d1d1d1;                /* neutralStroke1 */
-    --stroke-hover: #c7c7c7;
-    --stroke-accessible: #616161;     /* field bottom border */
-    --input: #d1d1d1;
-    --ring: #000000;                  /* strokeFocus2 */
-    --disabled: #f0f0f0;
-    --disabled-foreground: #bdbdbd;
-    --disabled-stroke: #e0e0e0;
-    --shadow-4: 0 0 2px rgb(0 0 0 / 12%), 0 2px 4px rgb(0 0 0 / 14%);
-    --shadow-16: 0 0 2px rgb(0 0 0 / 12%), 0 8px 16px rgb(0 0 0 / 14%);
-    --chart-1: #0f6cbd;
-    --chart-2: #479ef5;
-    --chart-3: #115ea3;
-    --chart-4: #0c3b5e;
-    --chart-5: #96c6fa;
-    --radius: 0.25rem;                /* borderRadiusMedium: 4px */
-    --sidebar: #fafafa;
-    --sidebar-foreground: #242424;
-    --sidebar-primary: #0f6cbd;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #f5f5f5;
-    --sidebar-accent-foreground: #242424;
-    --sidebar-border: #e0e0e0;
-    --sidebar-ring: #000000;
+  color-scheme: light;
+  /* Нейтральные холодные поверхности (Apple / Fluent 2): фон окна,
+     поверхность контента и карточки — разные уровни, а не рамки. */
+  --background: oklch(0.975 0.002 264);
+  --foreground: oklch(0.2 0.006 264);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.006 264);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.006 264);
+  --primary: oklch(0.57 0.135 255);
+  --primary-hover: oklch(0.52 0.135 255);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.945 0.003 264);
+  --secondary-foreground: oklch(0.26 0.006 264);
+  --muted: oklch(0.955 0.003 264);
+  --muted-foreground: oklch(0.5 0.01 264);
+  --accent: oklch(0.945 0.004 264);
+  --accent-foreground: oklch(0.2 0.006 264);
+  --destructive: oklch(0.58 0.15 25);
+  --warning: oklch(0.78 0.11 78);
+  --success: oklch(0.62 0.1 160);
+  --border: oklch(0.915 0.004 264);
+  --input: oklch(0.88 0.005 264);
+  --hairline: oklch(0.2 0.01 264 / 0.08);
+  /* Утопленная подложка секций внутри карточек и диалогов. */
+  --well: oklch(0.962 0.003 264);
+  /*
+   * Поля ввода: «двойная рамка» — тёмная обводка снаружи и внутренняя тень
+   * сверху. В светлой теме поле слегка утоплено, в тёмной — блик по
+   * верхнему краю.
+   */
+  --field-edge: oklch(0.2 0.01 264 / 0.15);
+  --field-inset: inset 0 1px 2px oklch(0.2 0.01 264 / 0.07);
+  --ring: oklch(0.57 0.135 255);
+  --chart-1: oklch(0.57 0.135 255);
+  --chart-2: oklch(0.66 0.1 200);
+  --chart-3: oklch(0.62 0.1 160);
+  --chart-4: oklch(0.78 0.11 78);
+  --chart-5: oklch(0.6 0.13 300);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.955 0.003 264);
+  /* Mica: размытые «обои» под сайдбаром — мягкие пятна акцента. */
+  --mica-1: oklch(0.86 0.06 250 / 0.55);
+  --mica-2: oklch(0.88 0.05 295 / 0.45);
+  --mica-3: oklch(0.92 0.04 220 / 0.5);
+  /* Плавающий фон окна: те же оттенки, но заметнее — их видно сквозь стекло. */
+  --ambient-1: oklch(0.8 0.09 252 / 0.7);
+  --ambient-2: oklch(0.83 0.07 295 / 0.55);
+  --ambient-3: oklch(0.86 0.07 222 / 0.6);
+  --sidebar-foreground: oklch(0.26 0.006 264);
+  --sidebar-primary: oklch(0.57 0.135 255);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.2 0.01 264 / 0.06);
+  --sidebar-accent-foreground: oklch(0.2 0.006 264);
+  --sidebar-border: oklch(0.2 0.01 264 / 0.07);
+  --sidebar-ring: oklch(0.57 0.135 255);
+
+  /* Высота (elevation): плавающие элементы отделяются тенью, а не рамкой. */
+  --elevation-1: 0 1px 2px oklch(0.2 0.01 264 / 0.05);
+  --elevation-2: 0 1px 2px oklch(0.2 0.01 264 / 0.04),
+    0 2px 6px -1px oklch(0.2 0.01 264 / 0.06);
+  --elevation-3: 0 2px 4px -1px oklch(0.2 0.01 264 / 0.06),
+    0 8px 20px -4px oklch(0.2 0.01 264 / 0.12);
+  --elevation-4: 0 4px 8px -2px oklch(0.2 0.01 264 / 0.06),
+    0 16px 40px -8px oklch(0.2 0.01 264 / 0.18);
+  --elevation-5: 0 8px 16px -4px oklch(0.2 0.01 264 / 0.08),
+    0 32px 64px -12px oklch(0.2 0.01 264 / 0.28);
 }
 
 .dark {
-    --background: #1f1f1f;            /* neutralBackground2 */
-    --foreground: #ffffff;
-    --card: #292929;                  /* neutralBackground1 */
-    --card-foreground: #ffffff;
-    --popover: #292929;
-    --popover-foreground: #ffffff;
-    --primary: #115ea3;
-    --primary-hover: #0f6cbd;
-    --primary-pressed: #0c3b5e;
-    --primary-foreground: #ffffff;
-    --brand-foreground: #479ef5;
-    --secondary: #292929;
-    --secondary-hover: #3d3d3d;
-    --secondary-pressed: #1f1f1f;
-    --secondary-foreground: #ffffff;
-    --muted: #333333;
-    --muted-foreground: #adadad;
-    --accent: #383838;
-    --accent-foreground: #ffffff;
-    --destructive: #dc626d;
-    --border: #3d3d3d;
-    --stroke: #666666;
-    --stroke-hover: #757575;
-    --stroke-accessible: #adadad;
-    --input: #666666;
-    --ring: #ffffff;
-    --disabled: #141414;
-    --disabled-foreground: #5c5c5c;
-    --disabled-stroke: #424242;
-    --shadow-4: 0 0 2px rgb(0 0 0 / 24%), 0 2px 4px rgb(0 0 0 / 28%);
-    --shadow-16: 0 0 2px rgb(0 0 0 / 24%), 0 8px 16px rgb(0 0 0 / 28%);
-    --sidebar: #1f1f1f;
-    --sidebar-foreground: #ffffff;
-    --sidebar-primary: #479ef5;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #383838;
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #3d3d3d;
-    --sidebar-ring: #ffffff;
+  color-scheme: dark;
+  --background: oklch(0.165 0.004 264);
+  --foreground: oklch(0.96 0.002 264);
+  --card: oklch(0.205 0.005 264);
+  --card-foreground: oklch(0.96 0.002 264);
+  --popover: oklch(0.23 0.006 264);
+  --popover-foreground: oklch(0.96 0.002 264);
+  --primary: oklch(0.75 0.1 250);
+  --primary-hover: oklch(0.8 0.09 250);
+  --primary-foreground: oklch(0.17 0.03 258);
+  --secondary: oklch(0.26 0.006 264);
+  --secondary-foreground: oklch(0.93 0.003 264);
+  --muted: oklch(0.24 0.005 264);
+  --muted-foreground: oklch(0.7 0.01 264);
+  --accent: oklch(0.28 0.006 264);
+  --accent-foreground: oklch(0.97 0.002 264);
+  --destructive: oklch(0.72 0.12 22);
+  --warning: oklch(0.8 0.1 78);
+  --success: oklch(0.74 0.1 160);
+  --border: oklch(0.3 0.006 264);
+  --input: oklch(0.34 0.007 264);
+  --hairline: oklch(1 0 0 / 0.08);
+  --well: oklch(0.275 0.006 264);
+  --field-edge: oklch(0 0 0 / 0.55);
+  --field-inset: inset 0 1px 0 oklch(1 0 0 / 0.11);
+  --ring: oklch(0.75 0.1 250);
+  --chart-1: oklch(0.75 0.1 250);
+  --chart-2: oklch(0.75 0.09 200);
+  --chart-3: oklch(0.74 0.1 160);
+  --chart-4: oklch(0.8 0.1 78);
+  --chart-5: oklch(0.72 0.11 300);
+  --sidebar: oklch(0.19 0.004 264);
+  --mica-1: oklch(0.32 0.06 255 / 0.5);
+  --mica-2: oklch(0.3 0.06 295 / 0.4);
+  --mica-3: oklch(0.28 0.04 220 / 0.35);
+  --ambient-1: oklch(0.38 0.09 255 / 0.6);
+  --ambient-2: oklch(0.34 0.08 295 / 0.5);
+  --ambient-3: oklch(0.34 0.06 222 / 0.5);
+  --sidebar-foreground: oklch(0.93 0.003 264);
+  --sidebar-primary: oklch(0.75 0.1 250);
+  --sidebar-primary-foreground: oklch(0.17 0.03 258);
+  --sidebar-accent: oklch(1 0 0 / 0.06);
+  --sidebar-accent-foreground: oklch(0.97 0.002 264);
+  --sidebar-border: oklch(1 0 0 / 0.07);
+  --sidebar-ring: oklch(0.75 0.1 250);
+
+  --elevation-1: 0 1px 2px oklch(0 0 0 / 0.3);
+  --elevation-2: 0 1px 2px oklch(0 0 0 / 0.3), 0 2px 6px -1px oklch(0 0 0 / 0.3);
+  --elevation-3: 0 2px 4px -1px oklch(0 0 0 / 0.35),
+    0 8px 20px -4px oklch(0 0 0 / 0.45);
+  --elevation-4: 0 4px 8px -2px oklch(0 0 0 / 0.4),
+    0 16px 40px -8px oklch(0 0 0 / 0.55);
+  --elevation-5: 0 8px 16px -4px oklch(0 0 0 / 0.45),
+    0 32px 64px -12px oklch(0 0 0 / 0.65);
 }
 
-@theme inline {
-    --color-brand: var(--brand-foreground);
-    --color-stroke: var(--stroke);
-    --color-disabled: var(--disabled);
-    --color-disabled-foreground: var(--disabled-foreground);
-    --shadow-fluent-4: var(--shadow-4);
-    --shadow-fluent-16: var(--shadow-16);
+/*
+ * Mica (Windows 11): непрозрачный материал окна, тонированный обоями. Здесь
+ * «обои» — сильно размытые пятна акцента, привязанные к окну, а не к
+ * элементу: сайдбар и шапка сливаются в одну поверхность без стыка.
+ */
+@utility mica {
+  background-color: var(--sidebar);
+  background-image:
+    radial-gradient(55% 40% at 0% 0%, var(--mica-1), transparent 70%),
+    radial-gradient(50% 45% at 10% 100%, var(--mica-2), transparent 70%),
+    radial-gradient(40% 35% at 30% 55%, var(--mica-3), transparent 75%),
+    radial-gradient(45% 30% at 85% 0%, var(--mica-3), transparent 70%);
+  background-attachment: fixed;
+}
+
+/*
+ * Фон окна приложения: те же пятна Mica, но они медленно плавают по всему
+ * окну, а не стоят в верхних углах. Пятна — мягкие радиальные градиенты
+ * без filter: blur, двигаются только transform, поэтому анимация дешёвая.
+ * Пятна живут в псевдоэлементах под содержимым (isolation + z-index -1)
+ * и видны сквозь стеклянные сайдбар и шапку.
+ */
+@utility ambient {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--sidebar);
+
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    width: 75vmax;
+    height: 75vmax;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  &::before {
+    top: -30vmax;
+    left: -25vmax;
+    background:
+      radial-gradient(closest-side, var(--ambient-1), transparent),
+      radial-gradient(closest-side at 80% 85%, var(--ambient-3), transparent);
+    animation: ambient-drift-a 48s ease-in-out infinite alternate;
+  }
+
+  &::after {
+    right: -30vmax;
+    bottom: -35vmax;
+    background:
+      radial-gradient(closest-side, var(--ambient-2), transparent),
+      radial-gradient(closest-side at 20% 15%, var(--ambient-1), transparent);
+    animation: ambient-drift-b 62s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * Пока открыто любое окно, плавающий фон под ним стоит: иначе размытие
+ * под затемнением пересчитывалось бы в каждом кадре.
+ */
+:root:has([role="dialog"], [role="alertdialog"]) .ambient::before,
+:root:has([role="dialog"], [role="alertdialog"]) .ambient::after {
+  animation-play-state: paused;
+}
+
+@keyframes ambient-drift-a {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(28vw, 30vh) scale(1.15);
+  }
+  100% {
+    transform: translate(8vw, 62vh) scale(0.95);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-32vw, -24vh) scale(1.1);
+  }
+  100% {
+    transform: translate(-10vw, -58vh) scale(0.9);
+  }
 }
 
 @layer base {
@@ -153,33 +295,11 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  button:not(:disabled), [role="button"]:not(:disabled) {
-    cursor: pointer;
   }
   html {
     @apply font-sans;
   }
-}
-
-/* Fluent 2 text field: 1px stroke, darker bottom stroke, 2px brand underline on focus. */
-@utility fluent-field {
-  background-color: var(--card);
-  border: 1px solid var(--stroke);
-  border-bottom-color: var(--stroke-accessible);
-  border-radius: var(--radius);
-  box-shadow: none;
-  transition: border-color 100ms, box-shadow 100ms;
-  &:hover {
-    border-color: var(--stroke-hover);
-    border-bottom-color: var(--stroke-accessible);
-  }
-  &:focus-visible,
-  &:focus-within {
-    outline: none;
-    border-bottom-color: var(--brand-foreground);
-    box-shadow: inset 0 -1px 0 0 var(--brand-foreground);
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 24%, transparent);
   }
 }

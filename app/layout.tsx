@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { GeistSans } from 'geist/font/sans';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { Providers } from '@/app/providers';
 import { SiteHeader } from '@/components/site-header';
 import './globals.css';
+
+const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin', 'cyrillic'] });
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin', 'cyrillic'] });
 
 export const metadata: Metadata = {
   title: 'CCR',
@@ -12,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="uk" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} min-h-screen font-sans antialiased`}>
+    <html lang="uk" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="ambient flex min-h-dvh flex-col p-2">
         <Providers>
           <SiteHeader />
           {children}
