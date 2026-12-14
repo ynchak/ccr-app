@@ -12,7 +12,7 @@ import { ThemeSwitcher } from '@/components/theme-switcher';
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="mx-auto flex w-full max-w-6xl items-center gap-3 px-2 pt-1 pb-2 lg:px-1">
+    <header className="mx-auto flex w-full max-w-[1440px] items-center gap-3 px-2 pt-1 pb-2 lg:px-1">
       <Link
         href="/"
         aria-label="CCR"

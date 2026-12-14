@@ -241,7 +241,7 @@ export const pages = {
     title: 'Обране',
     columns: [
       ['openSourcesWithIds', 'groupIdsBySource', 'openInConstructor'],
-      ['openToHide', 'goodsLinks', 'splitColumn'],
+      ['goodsLinks', 'splitColumn', 'openToHide'],
     ],
   },
 } satisfies Record<string, PageLayout>;
