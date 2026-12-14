@@ -17,7 +17,7 @@ export function SettingsForm({ id, config }: { id: string; config: SettingsFormC
   const hydrated = useSettings((s) => s.hydrated);
   if (!hydrated) {
     return (
-      <div className="space-y-3 rounded-2xl bg-card p-4 shadow-e2 ring-1 ring-hairline">
+      <div className="space-y-3 rounded-2xl bg-card p-4 shadow-card">
         <Skeleton className="h-6 w-1/3" />
         <Skeleton className="h-9" />
         <Skeleton className="h-9" />

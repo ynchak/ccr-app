@@ -42,6 +42,10 @@
   --color-well: var(--well);
   --color-field-edge: var(--field-edge);
   --inset-shadow-field: var(--field-inset);
+  --color-field: var(--field);
+  --color-card-footer: var(--card-footer);
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
   --shadow-e1: var(--elevation-1);
   --shadow-e2: var(--elevation-2);
   --shadow-e3: var(--elevation-3);
@@ -97,8 +101,24 @@
    * сверху. В светлой теме поле слегка утоплено, в тёмной — блик по
    * верхнему краю.
    */
-  --field-edge: oklch(0.2 0.01 264 / 0.15);
-  --field-inset: inset 0 1px 2px oklch(0.2 0.01 264 / 0.07);
+  --field: oklch(0.985 0.002 264);
+  --field-edge: oklch(0.2 0.01 264 / 0.16);
+  --field-inset: inset 0 1px 3px oklch(0.2 0.01 264 / 0.09);
+  /*
+   * Карточка формы: блик по верхней кромке, контактная тень и мягкая
+   * подъёмная тень снизу — объём, а не плоская плашка с рамкой.
+   */
+  --card-sheen: oklch(0.985 0.002 264);
+  --card-footer: oklch(0.962 0.003 264);
+  --card-highlight: oklch(1 0 0 / 0.9);
+  --card-shadow: inset 0 1px 0 var(--card-highlight),
+    0 0 0 1px oklch(0.2 0.01 264 / 0.07), 0 1px 2px oklch(0.2 0.01 264 / 0.06),
+    0 4px 8px -2px oklch(0.2 0.01 264 / 0.06),
+    0 16px 32px -12px oklch(0.25 0.04 260 / 0.18);
+  --card-shadow-hover: inset 0 1px 0 var(--card-highlight),
+    0 0 0 1px oklch(0.2 0.01 264 / 0.08), 0 1px 2px oklch(0.2 0.01 264 / 0.06),
+    0 6px 12px -3px oklch(0.2 0.01 264 / 0.08),
+    0 24px 44px -14px oklch(0.25 0.04 260 / 0.26);
   --ring: oklch(0.57 0.135 255);
   --chart-1: oklch(0.57 0.135 255);
   --chart-2: oklch(0.66 0.1 200);
@@ -159,8 +179,18 @@
   --input: oklch(0.34 0.007 264);
   --hairline: oklch(1 0 0 / 0.08);
   --well: oklch(0.275 0.006 264);
+  --field: oklch(0.175 0.004 264);
   --field-edge: oklch(0 0 0 / 0.55);
-  --field-inset: inset 0 1px 0 oklch(1 0 0 / 0.11);
+  --field-inset: inset 0 1px 3px oklch(0 0 0 / 0.35);
+  --card-sheen: oklch(0.225 0.006 264);
+  --card-footer: oklch(0.185 0.005 264);
+  --card-highlight: oklch(1 0 0 / 0.08);
+  --card-shadow: inset 0 1px 0 var(--card-highlight),
+    0 0 0 1px oklch(0 0 0 / 0.5), 0 1px 2px oklch(0 0 0 / 0.3),
+    0 4px 8px -2px oklch(0 0 0 / 0.3), 0 16px 32px -12px oklch(0 0 0 / 0.55);
+  --card-shadow-hover: inset 0 1px 0 var(--card-highlight),
+    0 0 0 1px oklch(0 0 0 / 0.55), 0 1px 2px oklch(0 0 0 / 0.3),
+    0 6px 12px -3px oklch(0 0 0 / 0.35), 0 24px 44px -14px oklch(0 0 0 / 0.65);
   --ring: oklch(0.75 0.1 250);
   --chart-1: oklch(0.75 0.1 250);
   --chart-2: oklch(0.75 0.09 200);

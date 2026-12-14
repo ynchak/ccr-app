@@ -15,7 +15,8 @@ const buttonVariants = cva(
         tonal:
           "bg-primary/10 text-primary hover:bg-primary/15 aria-expanded:bg-primary/15 dark:bg-primary/15 dark:hover:bg-primary/20",
         outline:
-          "bg-card text-foreground shadow-e1 ring-1 ring-hairline hover:bg-muted aria-expanded:bg-muted dark:bg-secondary dark:hover:bg-accent dark:aria-expanded:bg-accent",
+          // Вторичная кнопка тоже объёмная: светлый верх, блик по кромке, контактная тень.
+          "bg-card bg-[linear-gradient(to_bottom,var(--card),color-mix(in_oklch,var(--card),var(--foreground)_4%))] text-foreground shadow-[inset_0_1px_0_var(--card-highlight),0_0_0_1px_var(--hairline),0_1px_2px_oklch(0.2_0.01_264/0.08)] hover:bg-[linear-gradient(to_bottom,var(--card),color-mix(in_oklch,var(--card),var(--foreground)_7%))] active:not-aria-[haspopup]:bg-none active:not-aria-[haspopup]:bg-muted active:not-aria-[haspopup]:shadow-[inset_0_1px_2px_oklch(0.2_0.01_264/0.12),0_0_0_1px_var(--hairline)] aria-expanded:bg-muted dark:bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--secondary),white_4%),var(--secondary))] dark:shadow-[inset_0_1px_0_var(--card-highlight),0_0_0_1px_oklch(0_0_0/0.5),0_1px_2px_oklch(0_0_0/0.3)] dark:hover:bg-[linear-gradient(to_bottom,color-mix(in_oklch,var(--accent),white_4%),var(--accent))] dark:aria-expanded:bg-accent",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)] aria-expanded:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)]",
         ghost:
