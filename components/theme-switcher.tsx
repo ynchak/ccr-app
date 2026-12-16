@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
+import { ToggleButton, ToggleButtonGroup } from '@heroui/react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ComputerIcon, Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons';
 
@@ -22,26 +23,23 @@ export function ThemeSwitcher() {
   const value = mounted && (theme === 'light' || theme === 'dark') ? theme : 'system';
 
   return (
-    <div role="radiogroup" aria-label="Тема" className="inline-flex items-center gap-0.5 rounded-[10px] bg-foreground/[0.06] p-0.5 shadow-[inset_0_1px_2px_oklch(0.2_0.01_264/0.08)] dark:bg-black/25 dark:shadow-[inset_0_1px_2px_oklch(0_0_0/0.4)]">
-      {themes.map((t) => {
-        const active = mounted && value === t.value;
-        return (
-          <button
-            key={t.value}
-            type="button"
-            role="radio"
-            aria-checked={active}
-            aria-label={t.label}
-            title={`Тема: ${t.label}`}
-            onClick={() => setTheme(t.value)}
-            className={`flex h-7 w-8 items-center justify-center rounded-lg transition-[color,background-color,box-shadow] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/40 ${
-              active ? 'bg-card text-foreground shadow-[inset_0_1px_0_var(--card-highlight),0_0_0_0.5px_oklch(0.2_0.01_264/0.1),0_1px_3px_oklch(0.2_0.01_264/0.12)] dark:bg-accent dark:shadow-[inset_0_1px_0_var(--card-highlight),0_1px_3px_oklch(0_0_0/0.45)]' : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            <HugeiconsIcon icon={t.icon} className="size-4" />
-          </button>
-        );
-      })}
-    </div>
+    <ToggleButtonGroup
+      aria-label="Тема"
+      size="sm"
+      selectionMode="single"
+      disallowEmptySelection
+      selectedKeys={mounted ? [value] : []}
+      onSelectionChange={(keys) => {
+        const [key] = keys;
+        if (key !== undefined) setTheme(String(key));
+      }}
+    >
+      {themes.map((t, i) => (
+        <ToggleButton key={t.value} id={t.value} isIconOnly aria-label={`Тема: ${t.label}`}>
+          {i > 0 && <ToggleButtonGroup.Separator />}
+          <HugeiconsIcon icon={t.icon} className="size-4" />
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
   );
 }

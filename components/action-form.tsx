@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { Button, TextArea } from '@heroui/react';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import {
   ArrowDataTransferHorizontalIcon,
@@ -9,9 +10,7 @@ import {
   LinkSquare02Icon,
 } from '@hugeicons/core-free-icons';
 import { FormCard } from '@/components/form-card';
-import { Button } from '@/components/ui/button';
-import { SegmentedControl } from '@/components/ui/segmented-control';
-import { Textarea } from '@/components/ui/textarea';
+import { OptionGroup } from '@/components/option-group';
 import { copyToClipboard, openInNewTabs } from '@/lib/browser';
 import { parseLines } from '@/lib/forms/lines';
 import { ActionError, type ActionFormConfig, type ActionIcon } from '@/lib/forms/types';
@@ -58,32 +57,29 @@ export function ActionForm({ config }: { id: string; config: ActionFormConfig })
         <>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {config.options && (
-              <SegmentedControl
-                label="Режим"
-                size="sm"
-                value={option}
-                onChange={setOption}
-                options={config.options.values}
-              />
+              <OptionGroup label="Режим" value={option} onChange={setOption} options={config.options.values} />
             )}
-            {lineCount > 0 && <span className="text-xs text-muted-foreground tabular-nums">Рядків: {lineCount}</span>}
+            {lineCount > 0 && <span className="text-xs text-muted tabular-nums">Рядків: {lineCount}</span>}
           </div>
           <Button
             type="submit"
             size="sm"
             className="ml-auto"
-            variant={config.tone === 'primary' ? 'default' : 'outline'}
-            disabled={lineCount === 0}
+            variant={config.tone === 'primary' ? 'primary' : 'secondary'}
+            isDisabled={lineCount === 0}
           >
-            <HugeiconsIcon icon={icon} data-icon="inline-start" />
+            <HugeiconsIcon icon={icon} />
             {config.buttonTitle}
           </Button>
         </>
       }
     >
-      <Textarea
+      <TextArea
         aria-label={config.title}
-        className="h-24 resize-none font-mono text-[0.8125rem] leading-5 [field-sizing:fixed] placeholder:font-sans placeholder:text-sm"
+        variant="secondary"
+        fullWidth
+        rows={4}
+        className="resize-none font-mono text-[0.8125rem] leading-5 placeholder:font-sans placeholder:text-sm"
         placeholder={config.placeholder}
         value={input}
         onChange={(e) => setInput(e.target.value)}
