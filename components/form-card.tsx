@@ -11,7 +11,7 @@ export function FormCard({
   ...props
 }: Omit<ComponentProps<'form'>, 'title'> & { icon: IconSvgElement; title: string; footer: ReactNode }) {
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden shadow-form transition-shadow duration-300 focus-within:shadow-form-hover hover:shadow-form-hover">
       <form className="flex flex-1 flex-col gap-3" {...props}>
         <Card.Header className="flex-row items-center gap-2.5">
           <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-soft-foreground">
